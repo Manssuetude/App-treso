@@ -17,7 +17,7 @@ Le besoin complet est dans le [cahier des charges v3](https://docs.google.com/do
 ## Structure du dépôt
 
 ```
-app-tresorerie/
+App-treso/
 ├── web/                  Écrans : Next.js, TypeScript strict, Recharts
 ├── api/                  API Python : FastAPI (Stripe, règles métier, relances, PDF, sauvegardes)
 ├── supabase/migrations/  Migrations SQL du schéma « tresorerie »

@@ -20,8 +20,8 @@ Il te faut :
 ## 2. Récupérer le dépôt
 
 ```bash
-git clone https://github.com/Manssuetude/app-tresorerie.git
-cd app-tresorerie
+git clone https://github.com/Manssuetude/App-treso.git
+cd App-treso
 npm install          # installe Husky et les hooks Git
 ```
 
