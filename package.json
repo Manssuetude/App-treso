@@ -1,0 +1,24 @@
+{
+  "name": "manssuetude-tresorerie",
+  "private": true,
+  "description": "Outils communs du dépôt : hooks Git et formatage de la documentation.",
+  "scripts": {
+    "prepare": "husky",
+    "docs:format": "prettier --write \"*.md\" \"docs/**/*.md\" \"api/docs/**/*.md\" \"supabase/**/*.md\" \".github/**/*.md\"",
+    "docs:check": "prettier --check \"*.md\" \"docs/**/*.md\" \"api/docs/**/*.md\" \"supabase/**/*.md\" \".github/**/*.md\""
+  },
+  "lint-staged": {
+    "web/**/*.{ts,tsx,mjs,css,json}": "prettier --write",
+    "*.md": "prettier --write",
+    "{docs,api/docs,supabase,.github}/**/*.md": "prettier --write",
+    "api/**/*.py": [
+      "api/.venv/bin/ruff format",
+      "api/.venv/bin/ruff check --fix"
+    ]
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.3.0",
+    "prettier": "^3.8.3"
+  }
+}

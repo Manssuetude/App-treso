@@ -1,0 +1,40 @@
+# Secrets et données locales
+.env
+.env.local
+.env.*.local
+*.dump
+*.sql.gz
+backups/
+
+# Node / Next.js
+node_modules/
+.next/
+.turbo/
+.vercel/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Supabase CLI
+supabase/.branches/
+supabase/.temp/
+
+# Éditeurs et systèmes
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.log
+
+# Journal local des actions de Claude Code
+HISTORY.md
+.claude/settings.local.json

@@ -1,0 +1,51 @@
+/*
+ * Seul fichier autorisé à contenir des couleurs.
+ * Chaque variable a une valeur claire et une valeur sombre (préférence système et bascule manuelle).
+ */
+
+:root {
+  --brand: #d66b1e;
+  --brand-ink: #a44f12;
+  --ink: #23262b;
+  --ink-muted: #5a5a5a;
+  --surface: #ffffff;
+  --surface-raised: #f5f5f6;
+  --line: #e4e5e8;
+  --success-ink: #1d7a46;
+  --danger-ink: #b3300a;
+  --danger-bg: #fff1e8;
+  --chart-in: #d66b1e;
+  --chart-out: #5a5a5a;
+}
+
+:root[data-theme="dark"] {
+  --brand: #f08a3e;
+  --brand-ink: #f5a66b;
+  --ink: #eceef1;
+  --ink-muted: #a3a8b0;
+  --surface: #191b20;
+  --surface-raised: #23262d;
+  --line: #343842;
+  --success-ink: #5fd08f;
+  --danger-ink: #ff8a5c;
+  --danger-bg: #3a2a20;
+  --chart-in: #f08a3e;
+  --chart-out: #9aa1ab;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #f08a3e;
+    --brand-ink: #f5a66b;
+    --ink: #eceef1;
+    --ink-muted: #a3a8b0;
+    --surface: #191b20;
+    --surface-raised: #23262d;
+    --line: #343842;
+    --success-ink: #5fd08f;
+    --danger-ink: #ff8a5c;
+    --danger-bg: #3a2a20;
+    --chart-in: #f08a3e;
+    --chart-out: #9aa1ab;
+  }
+}
