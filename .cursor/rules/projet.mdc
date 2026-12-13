@@ -1,0 +1,6 @@
+---
+description: Consignes du projet de trésorerie Manssuétude
+alwaysApply: true
+---
+
+Appliquer les consignes de `AGENTS.md` à la racine du dépôt avant toute réponse ou modification : but du projet, règles à ne jamais casser, architecture, documentation à lire (`docs/besoin.md`, `docs/regles-metier.md`, `docs/dictionnaire-donnees.md`, `docs/charte-codage.md`, `docs/backlog.md`).

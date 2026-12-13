@@ -159,7 +159,7 @@ Un terme métier garde **le nom du dictionnaire de données**, sans accent : `ec
 - Une évolution = un fichier dans `supabase/migrations/`, nommé `AAAAMMJJHHMM_description.sql`, jamais modifié une fois fusionné.
 - Chaque nouvelle table a : RLS activé, une règle par action qui vérifie `droit_module`, le trigger d'audit, `created_at` et `updated_at`.
 - Les calculs partagés sont des vues (`v_situation_membre`, `v_mois_dus`, `v_solde_compte`) ; les plus lourdes sont matérialisées et rafraîchies la nuit.
-- Toute migration met à jour, dans la même PR, le [dictionnaire de données](https://docs.google.com/spreadsheets/d/1YnmUODBs94OPPJMBIdjaejYnPjN5_oM7EXnJ-PG3Epg/edit) et [`docs/modele-donnees.md`](modele-donnees.md).
+- Toute migration met à jour, dans la même PR, [`dictionnaire-donnees.md`](dictionnaire-donnees.md), [`modele-donnees.md`](modele-donnees.md) et le Google Sheet du dictionnaire.
 
 ---
 
