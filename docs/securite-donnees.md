@@ -95,5 +95,5 @@ Le plan gratuit de Supabase n'a aucune sauvegarde automatique : la sauvegarde he
 
 1. Couper l'accès concerné (habilitation, secret, webhook).
 2. Changer les secrets exposés.
-3. Noter dans `docs/adr/` ce qui s'est passé et ce qui change.
+3. Noter dans `docs/decisions/` ce qui s'est passé et ce qui change.
 4. Prévenir la Trésorerie et le Bureau si des données de membres sont touchées.

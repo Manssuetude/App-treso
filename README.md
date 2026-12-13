@@ -1,142 +1,62 @@
 # Trésorerie Manssuétude
 
-> Application de gestion de la trésorerie de l'association Manssuétude : cotisations, paiements Stripe, caisse, relances, rapports. Mono-repo web + API.
+Application de gestion de la trésorerie de l'association Manssuétude : cotisations, paiements
+Stripe, caisse, relances et rapports. Elle remplace le Google Sheet PCS-Manssuétude, abandonné à sa
+mise en service. Lot 1 (cotisations et paiements) visé pour janvier 2027.
 
----
+Besoin complet : [cahier des charges v3](https://docs.google.com/document/d/1zIneXYS2B27z74M37FyX6xQMrfWEI1Tp2PsoaMRP1ys/edit).
+Découpage du travail : [backlog](https://docs.google.com/spreadsheets/d/17Mr1DpyethdSbmlubAPeMg8JUNzRJGg83x4wc6iRNFs/edit).
 
-## Vision
+## Démarrer
 
-L'application remplace le Google Sheet PCS-Manssuétude, abandonné à sa mise en service. Elle sert la commission Trésorerie (quelques personnes) et donne à chaque membre, dans l'Espace Membre, sa situation et l'historique de ses cotisations.
-
-Elle doit être exacte au centime, traçable (aucune donnée financière n'est effacée) et simple à reprendre par un nouveau développeur.
-
-Le besoin complet est dans le [cahier des charges v3](https://docs.google.com/document/d/1zIneXYS2B27z74M37FyX6xQMrfWEI1Tp2PsoaMRP1ys/edit). Le travail est découpé dans le [backlog](https://docs.google.com/spreadsheets/d/17Mr1DpyethdSbmlubAPeMg8JUNzRJGg83x4wc6iRNFs/edit).
-
----
-
-## Structure du dépôt
-
-```
-App-treso/
-├── web/                  Écrans : Next.js, TypeScript strict, Recharts
-├── api/                  API Python : FastAPI (Stripe, règles métier, relances, PDF, sauvegardes)
-├── supabase/migrations/  Migrations SQL du schéma « tresorerie »
-├── docs/                 Documentation transverse
-└── .github/              CI, modèles de PR et de tickets
-```
-
-Le web **lit** la base directement (sous RLS) ; toute **écriture** passe par l'API. Les deux apps sont déployées séparément sur Vercel, en région Dublin.
-
-```mermaid
-flowchart LR
-  U[Trésorerie] --> W[web<br/>Next.js]
-  W -- lectures sous RLS --> DB[(Supabase<br/>schéma tresorerie)]
-  W -- écritures --> A[api<br/>FastAPI]
-  A --> DB
-  S[Stripe] -- webhooks --> A
-  EM[Espace Membre] -- lit la situation des membres --> DB
-  A -- mails, rapports --> M[Google Workspace]
-```
-
----
-
-## Stack technique
-
-| Couche          | Technologie                                                              |
-| --------------- | ------------------------------------------------------------------------ |
-| Écrans          | Next.js 15, React 19, TypeScript strict, Recharts, Zod                   |
-| API             | FastAPI, Pydantic v2, SQLAlchemy 2, Python 3.12                          |
-| Base de données | PostgreSQL Supabase (projet `espace-membre`), schéma `tresorerie`, RLS   |
-| Connexion       | Google, comptes `@manssuetude.com` uniquement, validation en deux étapes |
-| Paiements       | Stripe (lien commun, abonnements, webhooks)                              |
-| Hébergement     | Vercel, région `dub1`, deux projets (web, api)                           |
-| Qualité         | ESLint, Prettier, ruff, `node --test`, pytest, Husky, GitHub Actions     |
-
----
-
-## Installation rapide
-
-Prérequis : Node 22, Python 3.12, accès à la base **de test** (jamais la production en local).
+Prérequis : Node 22, Python 3.12, accès à la **base de test** (jamais la production en local).
 
 ```bash
-npm install                      # hooks Git (Husky) à la racine
+npm install                                   # hooks Git (Husky)
 
-cd web
-npm install
-cp .env.example .env.local       # renseigner les variables de test
-npm run dev                      # http://localhost:3000
+cd web && npm install && cp .env.example .env.local
+npm run dev                                   # http://localhost:3000
 
-cd ../api
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
-cp .env.example .env
-uvicorn app.main:app --reload    # http://localhost:8000/docs
+cd ../api && python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt && cp .env.example .env
+uvicorn app.main:app --reload                 # http://localhost:8000/docs
 ```
 
-Pas à pas complet : [`docs/ONBOARDING.md`](docs/ONBOARDING.md).
+Pas à pas complet : [`docs/prise-en-main.md`](docs/prise-en-main.md).
 
----
+## Organisation du dépôt
 
-## Commandes utiles
-
-| Où     | Commande                        | Rôle                                   |
-| ------ | ------------------------------- | -------------------------------------- |
-| `web`  | `npm run dev`                   | Serveur de développement               |
-| `web`  | `npm run typecheck`             | TypeScript strict                      |
-| `web`  | `npm run lint`                  | ESLint, zéro avertissement             |
-| `web`  | `npm run format:check`          | Prettier                               |
-| `web`  | `npm test`                      | Tests unitaires et test d'architecture |
-| `web`  | `npm run build`                 | Build de production                    |
-| `api`  | `uvicorn app.main:app --reload` | API en local                           |
-| `api`  | `ruff check .`                  | Lint Python                            |
-| `api`  | `ruff format .`                 | Formatage Python                       |
-| `api`  | `pytest`                        | Tests                                  |
-| racine | `npm run docs:check`            | Formatage de la documentation          |
-
----
-
-## Git, CI et déploiement
-
-- Branches : `main` (protégée, production), `web` et `api` (travail par app), branches courtes `t-xxx-...` pour une tâche isolée.
-- Chaque push lance la CI : jobs `web`, `api` et `docs`. Les trois doivent être verts pour fusionner dans `main`.
-- Une fusion dans `main` déploie les deux projets Vercel.
-
-Détails : [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md).
-
----
+| Dossier                | Contenu                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| `web/`                 | Écrans : Next.js, TypeScript strict, Recharts. Lit la base, n'écrit jamais                |
+| `api/`                 | API Python : FastAPI. Écritures à règle métier, Stripe, relances, PDF, sauvegardes        |
+| `supabase/migrations/` | Migrations SQL du schéma `tresorerie`                                                     |
+| `docs/`                | Architecture, règles métier, charte de codage, récapitulatifs par lot, journal, décisions |
+| `.github/`             | CI, modèles de PR et de tickets                                                           |
 
 ## Documentation
 
-| Document                                         | Contenu                                                 |
-| ------------------------------------------------ | ------------------------------------------------------- |
-| [CLAUDE.md](CLAUDE.md)                           | Consignes pour Claude Code                              |
-| [docs/CHARTE_CODAGE.md](docs/CHARTE_CODAGE.md)   | Règles de code, à lire avant d'écrire une ligne         |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)     | Composants, flux de données, Stripe, tâches planifiées  |
-| [docs/MODELE_DONNEES.md](docs/MODELE_DONNEES.md) | Tables par module, vues, évolutions prévues             |
-| [docs/REGLES_METIER.md](docs/REGLES_METIER.md)   | Règles de gestion RG-01 à RG-17, avec exemples chiffrés |
-| [docs/SECURITE_RGPD.md](docs/SECURITE_RGPD.md)   | Accès, droits, RLS, secrets, données personnelles       |
-| [docs/WORKFLOWS.md](docs/WORKFLOWS.md)           | Branches, commits, PR, CI, hooks                        |
-| [docs/QUALITY_GATES.md](docs/QUALITY_GATES.md)   | Définition de « terminé » et commandes obligatoires     |
-| [docs/ONBOARDING.md](docs/ONBOARDING.md)         | Installation pas à pas                                  |
-| [docs/GLOSSAIRE.md](docs/GLOSSAIRE.md)           | Vocabulaire métier                                      |
-| [docs/adr/](docs/adr/)                           | Décisions structurantes et leurs raisons                |
-| [api/docs/](api/docs/)                           | Guides de l'API par domaine                             |
+| Document                                                                         | À lire quand                                                       |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| [`docs/architecture.md`](docs/architecture.md)                                   | Pour comprendre comment tout s'enchaîne (schémas)                  |
+| [`docs/regles-metier.md`](docs/regles-metier.md)                                 | Avant de toucher à un calcul d'argent                              |
+| [`docs/modele-donnees.md`](docs/modele-donnees.md)                               | Avant d'écrire une migration ou une requête                        |
+| [`docs/charte-codage.md`](docs/charte-codage.md)                                 | Avant d'écrire la première ligne                                   |
+| [`docs/securite-donnees.md`](docs/securite-donnees.md)                           | Pour tout ce qui touche aux droits, secrets et données des membres |
+| [`docs/workflows.md`](docs/workflows.md) et [`docs/qualite.md`](docs/qualite.md) | Avant d'ouvrir une PR                                              |
+| [`docs/glossaire.md`](docs/glossaire.md)                                         | Quand un mot métier n'est pas clair                                |
+| [`docs/recapitulatifs/`](docs/recapitulatifs/)                                   | Ce qui a été fait et appris, lot par lot                           |
+| [`docs/journal.md`](docs/journal.md)                                             | Retours de la Trésorerie lors des essais                           |
+| [`docs/decisions/`](docs/decisions/)                                             | Pourquoi un choix structurant a été fait                           |
+| [`api/docs/`](api/docs/)                                                         | Guides de l'API par domaine                                        |
 
-### Ordre de lecture recommandé
+## Branches
 
-1. Ce README
-2. [GLOSSAIRE](docs/GLOSSAIRE.md) et [REGLES_METIER](docs/REGLES_METIER.md)
-3. [ARCHITECTURE](docs/ARCHITECTURE.md) et [MODELE_DONNEES](docs/MODELE_DONNEES.md)
-4. [CHARTE_CODAGE](docs/CHARTE_CODAGE.md)
-5. [WORKFLOWS](docs/WORKFLOWS.md) et [QUALITY_GATES](docs/QUALITY_GATES.md)
-
----
+- `main` : version stable, protégée, déployée en production ;
+- `web` et `api` : travail par app ;
+- `t-xxx-nom-court` : une branche par tâche du backlog quand elle doit être isolée, fusionnée par PR.
 
 ## Équipe
 
-| Rôle                      | Personne                            |
-| ------------------------- | ----------------------------------- |
-| Chef de projet, base, API | Wilfried                            |
-| Développement             | Yann                                |
-| Environnement de test     | Bertha                              |
-| Validation métier         | Commission Trésorerie (Ken, Lilian) |
+Wilfried (chef de projet, base, API) · Yann (développement) · Bertha (environnement de test) ·
+commission Trésorerie, Ken et Lilian (validation métier).

@@ -92,4 +92,4 @@ On ajoute un garde-fou dès qu'une erreur de relecture revient deux fois.
 
 ---
 
-← [WORKFLOWS.md](WORKFLOWS.md) · Suite → [ONBOARDING.md](ONBOARDING.md)
+← [workflows.md](workflows.md) · Suite → [prise-en-main.md](prise-en-main.md)

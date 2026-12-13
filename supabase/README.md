@@ -10,7 +10,7 @@
 - Montants en `numeric(12,2)` avec contrainte `>= 0`. Mois avec contrainte « 1er du mois ».
 - Aucun `DELETE` autorisé par les règles RLS sur les tables financières.
 - Toujours appliquer d'abord sur la base de test, jamais directement sur la production.
-- Mettre à jour dans la même PR le dictionnaire de données et [`docs/MODELE_DONNEES.md`](../docs/MODELE_DONNEES.md).
+- Mettre à jour dans la même PR le dictionnaire de données et [`docs/modele-donnees.md`](../docs/modele-donnees.md).
 
 ## Appliquer
 

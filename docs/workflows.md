@@ -92,7 +92,7 @@ Installés à la racine par `npm install`.
 | `pre-commit` | `git commit` | Formate les fichiers modifiés : Prettier (web, Markdown), ruff (Python)                                           |
 | `pre-push`   | `git push`   | Vérifie la doc, puis typecheck, lint et tests du web, puis ruff et pytest de l'API. Bloque le push en cas d'échec |
 
-Le hook Python utilise `api/.venv` : créer l'environnement virtuel avant le premier commit (voir [ONBOARDING](ONBOARDING.md)).
+Le hook Python utilise `api/.venv` : créer l'environnement virtuel avant le premier commit (voir [prise-en-main](prise-en-main.md)).
 
 ---
 
@@ -106,4 +106,4 @@ Le hook Python utilise `api/.venv` : créer l'environnement virtuel avant le pre
 
 ---
 
-← [CHARTE_CODAGE.md](CHARTE_CODAGE.md) · Suite → [QUALITY_GATES.md](QUALITY_GATES.md)
+← [charte-codage.md](charte-codage.md) · Suite → [qualite.md](qualite.md)

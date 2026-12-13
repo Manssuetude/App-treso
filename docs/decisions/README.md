@@ -1,4 +1,4 @@
-# Décisions d'architecture (ADR)
+# Décisions structurantes
 
 > Chaque décision structurante est notée ici, avec son contexte et ses conséquences, pour qu'un nouveau développeur comprenne pourquoi le code est ainsi.
 

@@ -13,7 +13,7 @@ Il te faut :
 - les identifiants de la **base de test** et les **clés Stripe de test**, demandés à Wilfried. Jamais ceux de la production ;
 - l'accès au Drive C-Process (cahier des charges, dictionnaire, backlog).
 
-À lire d'abord : le [README](../README.md), le [glossaire](GLOSSAIRE.md), les [règles métier](REGLES_METIER.md).
+À lire d'abord : le [README](../README.md), le [glossaire](glossaire.md), les [règles métier](regles-metier.md).
 
 ---
 
@@ -84,7 +84,7 @@ npm run docs:check
 
 1. Choisir un ticket dans GitHub Projects, se l'attribuer, le passer « En cours ».
 2. Lire la section du CDC et la règle RG-xx citées dans le ticket.
-3. Coder en suivant la [charte](CHARTE_CODAGE.md), avec les tests.
+3. Coder en suivant la [charte](charte-codage.md), avec les tests.
 4. Mettre à jour la documentation concernée.
 5. Ouvrir la PR avec le modèle, attendre la relecture et la CI.
 
@@ -101,4 +101,4 @@ npm run docs:check
 
 ---
 
-← [QUALITY_GATES.md](QUALITY_GATES.md) · Retour au [README](../README.md)
+← [qualite.md](qualite.md) · Retour au [README](../README.md)

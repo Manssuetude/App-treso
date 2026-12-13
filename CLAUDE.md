@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Ce fichier guide Claude Code (claude.ai/code) dans ce dépôt. Il résume les règles ; la référence complète est [`docs/CHARTE_CODAGE.md`](docs/CHARTE_CODAGE.md).
+Ce fichier guide Claude Code (claude.ai/code) dans ce dépôt. Il résume les règles ; la référence complète est [`docs/charte-codage.md`](docs/charte-codage.md).
 
 ## Projet
 
@@ -12,7 +12,7 @@ Application de trésorerie de l'association Manssuétude. Mono-repo :
 
 Base : projet Supabase `espace-membre`. Le schéma `public` appartient à l'Espace Membre (Alembic) : **ne jamais le modifier**. La trésorerie lit seulement `public.users` (nom, mail, téléphone, statut), `public.commissions` et les séances.
 
-Besoin métier : [cahier des charges v3](https://docs.google.com/document/d/1zIneXYS2B27z74M37FyX6xQMrfWEI1Tp2PsoaMRP1ys/edit). Règles de gestion : [`docs/REGLES_METIER.md`](docs/REGLES_METIER.md).
+Besoin métier : [cahier des charges v3](https://docs.google.com/document/d/1zIneXYS2B27z74M37FyX6xQMrfWEI1Tp2PsoaMRP1ys/edit). Règles de gestion : [`docs/regles-metier.md`](docs/regles-metier.md).
 
 ## Commandes
 
@@ -52,11 +52,11 @@ api : Route → Dépendances (droits) → Schéma Pydantic → Service → Repos
 
 ## Base de données
 
-Une évolution = une nouvelle migration `supabase/migrations/AAAAMMJJHHMM_description.sql`, jamais modifiée après fusion. Chaque table : RLS, règles par action via `droit_module`, trigger d'audit, `created_at`, `updated_at`. Mettre à jour dans la même PR le dictionnaire de données et [`docs/MODELE_DONNEES.md`](docs/MODELE_DONNEES.md).
+Une évolution = une nouvelle migration `supabase/migrations/AAAAMMJJHHMM_description.sql`, jamais modifiée après fusion. Chaque table : RLS, règles par action via `droit_module`, trigger d'audit, `created_at`, `updated_at`. Mettre à jour dans la même PR le dictionnaire de données et [`docs/modele-donnees.md`](docs/modele-donnees.md).
 
 ## Documentation
 
-Une tâche n'est terminée que si sa doc l'est : règle dans `docs/REGLES_METIER.md`, guide d'API dans `api/docs/` (gabarit `_GABARIT_GUIDE_API.md`), table dans `docs/MODELE_DONNEES.md`, décision dans `docs/adr/`. Schémas en Mermaid. Pas de tiret cadratin dans les textes.
+Une tâche n'est terminée que si sa doc l'est : règle dans `docs/regles-metier.md`, guide d'API dans `api/docs/` (gabarit `_GABARIT_GUIDE_API.md`), table dans `docs/modele-donnees.md`, décision dans `docs/decisions/`. À la fin de chaque lot, un récapitulatif dans `docs/recapitulatifs/` (modèle : `lot-00-mise-en-place.md`). Schémas Mermaid suivis d'un paragraphe « À retenir », comme dans `docs/architecture.md`. Pas de tiret cadratin dans les textes.
 
 ## Journal des actions
 

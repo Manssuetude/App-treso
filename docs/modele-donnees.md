@@ -70,6 +70,8 @@ erDiagram
   }
 ```
 
+**À retenir** : `habilitation` dit qui peut entrer, `droit_module` ce qu'il peut faire dans chaque module. Le journal d'audit est alimenté par un trigger : aucun code n'a besoin d'y penser, et il garde le motif de chaque modification.
+
 ---
 
 ## 3. Contributions et paiements (lot 1)
@@ -138,6 +140,8 @@ erDiagram
   }
 ```
 
+**À retenir** : une `echeance` fige le montant dû d'un mois à sa création ; un `paiement` garde sa date d'encaissement. Rien ne relie directement l'un à l'autre : la répartition est calculée par les vues.
+
 **Vues du lot 1**
 
 | Vue                                 | Donne                                                                 | Lue par            |
@@ -146,7 +150,7 @@ erDiagram
 | `v_mois_dus` (CDC v3)               | Mois restant dus, du plus ancien au plus récent, avec montant restant | web, Espace Membre |
 | `v_historique_cotisations` (CDC v3) | Paiements du membre : date, mois couverts (calculés), montant, reçu   | web, Espace Membre |
 
-La répartition d'un paiement sur des mois est **calculée** dans `v_mois_dus` et `v_historique_cotisations` : il n'existe pas de table d'affectation (voir [ADR 0003](adr/0003-pas-de-table-affectation.md)).
+La répartition d'un paiement sur des mois est **calculée** dans `v_mois_dus` et `v_historique_cotisations` : il n'existe pas de table d'affectation (voir [décision 0003](decisions/0003-pas-de-table-affectation.md)).
 
 ---
 
@@ -199,6 +203,8 @@ erDiagram
   }
 ```
 
+**À retenir** : tout l'argent qui bouge est une ligne de `mouvement`. Une dépense « à régler » a une date limite et passe à « payée » au règlement ; un transfert, ce sont deux lignes reliées par `transfert_id`.
+
 **Vues du lot 2** : `v_solde_compte` (solde par porte-monnaie), `v_solde_apres_reglements` (solde moins les dépenses à régler, CDC v3), `v_avances_en_cours`.
 
 ---
@@ -222,6 +228,8 @@ erDiagram
     date date_fin
   }
 ```
+
+**À retenir** : le loyer d'une séance est un `mouvement` comme les autres, simplement relié à la séance. C'est ce lien qui permet à `v_blocage_seances` de trouver un loyer impayé.
 
 **Vue du lot 3** : `v_blocage_seances` (CDC v3) renvoie le loyer de salle impayé le plus ancien d'un mois précédent, s'il existe. L'Espace Membre la consulte avant de créer une séance (RG-16).
 
@@ -272,6 +280,8 @@ erDiagram
   }
 ```
 
+**À retenir** : un dossier s'ouvre le 29 pour un membre toujours en retard et se ferme seul quand il est à jour. Chaque relance, mail ou WhatsApp, est gardée avec son canal.
+
 ---
 
 ## 7. Événements, financements, budget (lot 5)
@@ -319,6 +329,8 @@ erDiagram
     statut_demande_t statut
   }
 ```
+
+**À retenir** : ces tables ne seront créées qu'au lot 5, et leur forme dépend de la réponse de Ken sur le suivi des événements.
 
 Le niveau de suivi des événements dépend de la question 4 du CDC v3. La billetterie, hors Stripe, est une recette saisie à la main (`type_recette = billetterie`).
 

@@ -159,7 +159,7 @@ Un terme métier garde **le nom du dictionnaire de données**, sans accent : `ec
 - Une évolution = un fichier dans `supabase/migrations/`, nommé `AAAAMMJJHHMM_description.sql`, jamais modifié une fois fusionné.
 - Chaque nouvelle table a : RLS activé, une règle par action qui vérifie `droit_module`, le trigger d'audit, `created_at` et `updated_at`.
 - Les calculs partagés sont des vues (`v_situation_membre`, `v_mois_dus`, `v_solde_compte`) ; les plus lourdes sont matérialisées et rafraîchies la nuit.
-- Toute migration met à jour, dans la même PR, le [dictionnaire de données](https://docs.google.com/spreadsheets/d/1YnmUODBs94OPPJMBIdjaejYnPjN5_oM7EXnJ-PG3Epg/edit) et [`docs/MODELE_DONNEES.md`](MODELE_DONNEES.md).
+- Toute migration met à jour, dans la même PR, le [dictionnaire de données](https://docs.google.com/spreadsheets/d/1YnmUODBs94OPPJMBIdjaejYnPjN5_oM7EXnJ-PG3Epg/edit) et [`docs/modele-donnees.md`](modele-donnees.md).
 
 ---
 
@@ -186,7 +186,7 @@ route → droits (dependencies) → validation (schemas) → service → répons
 - En local et en test : base de test et clés Stripe de test, jamais la production.
 - Les données réelles des membres ne servent ni aux maquettes ni aux tests.
 
-Détails : [`SECURITE_RGPD.md`](SECURITE_RGPD.md).
+Détails : [`securite-donnees.md`](securite-donnees.md).
 
 ---
 
@@ -205,7 +205,7 @@ Détails : [`SECURITE_RGPD.md`](SECURITE_RGPD.md).
 
 ## 13. Git, commits et revue
 
-Branches, préfixes de commit (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`), contenu des PR et protection de `main` : [`WORKFLOWS.md`](WORKFLOWS.md). Définition de « terminé » : [`QUALITY_GATES.md`](QUALITY_GATES.md).
+Branches, préfixes de commit (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `chore:`), contenu des PR et protection de `main` : [`workflows.md`](workflows.md). Définition de « terminé » : [`qualite.md`](qualite.md).
 
 En revue, on regarde d'abord :
 
@@ -220,7 +220,16 @@ En revue, on regarde d'abord :
 
 ## 14. Documentation
 
-Une tâche n'est terminée que si sa documentation l'est : règle métier dans [`REGLES_METIER.md`](REGLES_METIER.md), guide d'API dans `api/docs/`, table dans [`MODELE_DONNEES.md`](MODELE_DONNEES.md), décision structurante dans [`docs/adr/`](adr/). Les schémas sont écrits en Mermaid, dans le Markdown.
+Une tâche n'est terminée que si sa documentation l'est : règle métier dans [`regles-metier.md`](regles-metier.md), guide d'API dans `api/docs/`, table dans [`modele-donnees.md`](modele-donnees.md), choix structurant dans [`decisions/`](decisions/).
+
+La documentation suit la forme de celle du dépôt Preceptor :
+
+- **Schémas Mermaid** dans le Markdown, avec les décisions en losanges (`{"Signature valide ?"}`) et les nœuds qui citent les fichiers du dépôt. Ce qui n'existe pas encore est en pointillés.
+- **Un paragraphe « À retenir »** après chaque schéma : ce qu'un nouveau développeur doit en garder.
+- **Des tableaux** plutôt que de longues listes : « Choix / Pourquoi / Écarté », « Erreur / Cause / Correction », « Notion / En une phrase ».
+- **Un récapitulatif par lot** dans `docs/recapitulatifs/` : ce qui existe, choix techniques, notions vues, erreurs rencontrées, reste à faire, commandes utiles.
+- **Le journal** (`docs/journal.md`) note chaque essai avec la Trésorerie et les décisions qui en découlent.
+- Pas de tiret cadratin dans les textes.
 
 ---
 
