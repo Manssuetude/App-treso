@@ -43,7 +43,7 @@ Pas à pas complet : [`docs/prise-en-main.md`](docs/prise-en-main.md).
 | [`docs/modele-donnees.md`](docs/modele-donnees.md)                               | Avant d'écrire une migration ou une requête                        |
 | [`docs/charte-codage.md`](docs/charte-codage.md)                                 | Avant d'écrire la première ligne                                   |
 | [`docs/securite-donnees.md`](docs/securite-donnees.md)                           | Pour tout ce qui touche aux droits, secrets et données des membres |
-| [`docs/workflows.md`](docs/workflows.md) et [`docs/qualite.md`](docs/qualite.md) | Avant d'ouvrir une PR                                              |
+| [`docs/workflows.md`](docs/workflows.md) et [`docs/qualite.md`](docs/qualite.md) | Avant d'ouvrir une Pull Request                                              |
 | [`docs/glossaire.md`](docs/glossaire.md)                                         | Quand un mot métier n'est pas clair                                |
 | [`docs/recapitulatifs/`](docs/recapitulatifs/)                                   | Ce qui a été fait et appris, lot par lot                           |
 | [`docs/journal.md`](docs/journal.md)                                             | Retours de la Trésorerie lors des essais                           |
